@@ -10,3 +10,5 @@ Start the application:
 	gradle run
 
 Some sample programs: [demos](demos).
+
+![Screenshot](marie.png)

@@ -1,17 +1,23 @@
 apply plugin: 'java'
 apply plugin: 'application'
 
-mainClassName = "main.MarieSimulatorApp"
+application {
+    mainClass = 'main.MarieSimulatorApp'
+}
 
 group = 'uds.marie'
 version = '0.1'
-sourceCompatibility = 1.6
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
 
 dependencies {
-    compile 'com.miglayout:miglayout-core:4.2'
-    compile 'com.miglayout:miglayout-swing:4.2'
+    implementation 'com.miglayout:miglayout-core:4.2'
+    implementation 'com.miglayout:miglayout-swing:4.2'
 
-    testCompile 'junit:junit:4.12'
+    testImplementation 'junit:junit:4.12'
 }
 
 repositories {
@@ -28,6 +34,6 @@ test {
 }
 
 task testJar(type: Jar) {
-    classifier = 'tests'
+    archiveClassifier = 'tests'
     from sourceSets.test.output
 }
